@@ -1,0 +1,40 @@
+{% extends "App/base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">Student List</h2>
+
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+            <th scope="col">Id</th>
+            <th scope="col">Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">Roll No</th>
+            <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students  %}
+            <tr>
+                <th scope="row">{{forloop.counter}}</th>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.roll }} </td>
+                <td>
+                    <a href="{% url 'detail' s.pk %}" class="btn btn-info">View</a>
+                    <a href="{% url 'edit' s.pk %}" class="btn btn-warning">Edit</a>
+                    <a href="{% url 'delete' s.pk %}" class="btn btn-danger">Delete</a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+         
+        </tbody>
+    </table>
+
+    <a href="{% url 'create' %}" class="btn btn-primary mt-3">Add Student</a>
+
+{% endblock content %}

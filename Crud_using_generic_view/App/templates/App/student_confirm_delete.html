@@ -1,0 +1,16 @@
+{% extends "App/base.html" %}
+
+{% block content %}
+
+<h2 class="mt-4"> Are you sure you want to delete "{{student.name}}" ?</h2>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <p class="mt-4">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'list' %}" class="btn btn-secondary">Cancel</a>
+        </p>
+    </form>
+    
+
+{% endblock content %}

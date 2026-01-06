@@ -1,0 +1,33 @@
+{% extends "App/base.html" %}
+
+{% block content %}
+
+<h2 class="text-center mb-4">{% if form.instance.pk %} Edit {% else %} Add {% endif %} Student</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+  <div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input type="text" name="name" placeholder="Enter Student Name" class="form-control" id="name" value="{{student.name}}" required>
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" name="email" placeholder="Enter Student Email" class="form-control" id="email" value="{{student.email}}"  required>
+  </div>
+  <div class="mb-3">
+    <label for="roll" class="form-label">roll</label>
+    <input type="number" name="roll" placeholder="Enter Student Roll No" class="form-control" id="roll" value="{{student.roll}}" required>
+  </div>
+
+  <div class=" p-2">
+     <p><button type="submit" class="btn btn-primary">Submit</button>&nbsp;&nbsp;&nbsp;<a href="{% url 'list' %}" class="btn btn-secondary ">Back to Home</a></p>
+
+  </div>
+  
+ </form>
+
+
+
+
+{% endblock content %}
